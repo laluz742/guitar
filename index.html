@@ -2,7 +2,11 @@
 <html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fretboard Cycle" />
+  <meta name="theme-color" content="#0b0c10" id="meta-theme-color" />
   <title>The Fretboard Cycle · Quintenzirkel · CAGED · Moden · Triads &amp; Jazz</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -17,6 +21,7 @@
       --primary: #e5c267;
       --primary-foreground: #101114;
       --error: #f28b82;
+      --dock-bg: rgba(16, 18, 24, 0.88);
     }
     html[data-theme="light"] {
       color-scheme: light;
@@ -29,6 +34,62 @@
       --primary: #b88a1e;
       --primary-foreground: #ffffff;
       --error: #dc2626;
+      --dock-bg: rgba(255, 255, 255, 0.9);
+    }
+    html, body {
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: contain;
+    }
+    .safe-shell {
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+      padding-top: max(0.85rem, env(safe-area-inset-top));
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) {
+      .safe-shell {
+        padding-left: max(1.25rem, env(safe-area-inset-left));
+        padding-right: max(1.25rem, env(safe-area-inset-right));
+        padding-top: max(1.25rem, env(safe-area-inset-top));
+      }
+    }
+    @media (max-width: 767px) {
+      .safe-shell {
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+      }
+    }
+    button, .note-btn, .wedge-hit, .fret-col, .caged-badge {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .touch-scroll-x {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .mobile-dock {
+      background: var(--dock-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    @media (pointer: coarse) {
+      button {
+        min-height: 36px;
+      }
+      #key-strip button,
+      #chord-strip button,
+      #mode-strip button,
+      #cadence-strip button {
+        min-height: 38px;
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+      }
+      #caged-filter-bar button {
+        min-width: 36px;
+        min-height: 34px;
+      }
     }
     .rot-smooth {
       transform-origin: 0px 0px;
@@ -44,8 +105,10 @@
     .note-btn circle {
       transition: fill 0.2s ease, stroke 0.2s ease, opacity 0.2s ease;
     }
-    .note-btn:hover circle {
-      filter: brightness(1.12);
+    @media (hover: hover) {
+      .note-btn:hover circle {
+        filter: brightness(1.12);
+      }
     }
     .caged-badge {
       cursor: pointer;
@@ -54,17 +117,10 @@
     .caged-region {
       transition: opacity 0.25s ease;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden transition-colors duration-200">
-  <div class="max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-4 min-w-0">
+  <div class="max-w-6xl mx-auto safe-shell space-y-4 min-w-0">
 
     <!-- Header -->
     <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 pb-3 border-b border-[var(--border)] min-w-0">
@@ -173,7 +229,13 @@
               <button id="cadg-jazz" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Jazz</button>
             </div>
           </div>
-          <span class="text-xs text-[var(--muted-foreground)] hidden md:inline">Klick startet Loop · transponiert automatisch in jede Tonart</span>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-[var(--muted-foreground)] hidden md:inline">Klick startet Loop · transponiert automatisch in jede Tonart</span>
+            <button id="btn-toggle-cadences" type="button" aria-expanded="true"
+              class="sm:hidden px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+              Einklappen ▴
+            </button>
+          </div>
         </div>
         <div id="cadence-strip" class="flex flex-wrap items-center gap-1.5 py-0.5 min-w-0"></div>
       </div>
@@ -219,16 +281,16 @@
       </div>
     </section>
 
-    <!-- TOP SECTION: The Fretboard Cycle (Left) + Interactive Quintenzirkel / 12-Ton-Uhr (Right) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- TOP SECTION: The Fretboard Cycle (Left) + Interactive Quintenzirkel / 12-Ton-Uhr (Right) — Side-by-side from iPad (md:) upward -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
 
       <!-- Left / Hero: The Fretboard Cycle Wheel -->
-      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col items-center min-w-0">
+      <section class="md:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col items-center min-w-0">
         <div class="w-full flex items-center justify-between gap-2 mb-2">
           <div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">Oben: The Fretboard Cycle (12-Bund-Kreis)</h2>
             <p class="text-xs text-[var(--muted-foreground)]">
-              Innen: tiefes E (6. Saite) → Außen: hohes E (1. Saite). Klicke eine Note zum Anspielen.
+              Innen: tiefes E (6. Saite) → Außen: hohes E (1. Saite). Tippe eine Note zum Anspielen.
             </p>
           </div>
           <span id="hover-fret-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
@@ -250,13 +312,13 @@
       </section>
 
       <!-- Right Column: Quintenzirkel (Circle of Fifths) + Active Tones Readout -->
-      <section class="lg:col-span-5 space-y-4 min-w-0">
+      <section class="md:col-span-5 space-y-4 min-w-0">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col items-center">
           <div class="w-full flex items-start justify-between gap-2 mb-1">
             <div class="min-w-0">
               <h2 id="right-wheel-title" class="text-sm font-semibold text-[var(--foreground)]">Quintenzirkel (Diatonischer Bogen)</h2>
               <p id="right-wheel-sub" class="text-xs text-[var(--muted-foreground)]">
-                Außen Dur (IV–I–V), innen Moll (ii–vi–iii). Klicke eine Tonart zum Drehen.
+                Außen Dur (IV–I–V), innen Moll (ii–vi–iii). Tippe eine Tonart zum Drehen.
               </p>
             </div>
             <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs shrink-0">
@@ -303,18 +365,50 @@
             open = 12 · 1 = 13
           </span>
         </div>
-        <span id="blueprint-key-label" class="text-sm sm:text-base font-semibold" style="color: #F3F4F6;">
-          Key of C
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="sm:hidden text-xs" style="color: #9CA3AF;">← Wischen →</span>
+          <span id="blueprint-key-label" class="text-sm sm:text-base font-semibold" style="color: #F3F4F6;">
+            Key of C
+          </span>
+        </div>
       </div>
 
-      <div class="w-full overflow-x-auto pb-1">
-        <div class="min-w-[480px]">
+      <div class="w-full overflow-x-auto touch-scroll-x pb-1">
+        <div class="min-w-[540px] sm:min-w-0">
           <svg id="linear-fretboard-svg" viewBox="0 0 860 278" class="w-full h-auto block select-none" role="img" aria-label="The CAGED Blueprint – lineares Gitarren-Griffbrett von open bis Bund 13"></svg>
         </div>
       </div>
     </section>
   </div>
+
+  <!-- iPhone Sticky Bottom Thumb Dock (hidden on iPad/Desktop md+) -->
+  <nav id="mobile-thumb-bar" aria-label="Schnellsteuerung für Mobilgeräte"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-dock border-t border-[var(--border)] pt-2">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <button id="mob-prev" type="button" aria-label="Einen Bund zurück"
+        class="px-3 py-2 rounded-lg text-sm font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
+        ↺ −1
+      </button>
+      <button id="mob-play" type="button"
+        class="flex-1 min-w-0 px-3 py-2 rounded-lg text-xs font-bold truncate cursor-pointer"
+        style="background: #E5C267; color: #101114;"
+        title="Aktiven Akkord oder Ton abspielen">
+        🔊 C-Dur
+      </button>
+      <button id="mob-next" type="button" aria-label="Einen Bund weiter"
+        class="px-3 py-2 rounded-lg text-sm font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
+        +1 ↻
+      </button>
+      <button id="mob-snd" type="button" aria-label="Gitarren-Sound wechseln"
+        class="px-2.5 py-2 rounded-lg text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
+        ⚡
+      </button>
+      <button id="mob-stop" type="button" aria-label="Alles stoppen"
+        class="px-2.5 py-2 rounded-lg text-sm font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--error)] shrink-0">
+        ⏹
+      </button>
+    </div>
+  </nav>
 
   <script>
     (() => {
@@ -794,9 +888,41 @@
           jmCab.connect(jmWet);
           jmWet.connect(springRev);
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+          try { audioCtx.resume(); } catch (_) {}
+        }
         return audioCtx;
       }
+
+      let iosAudioUnlocked = false;
+      function unlockIosAudio() {
+        if (state.guitarSound === 'off') return;
+        try {
+          if (typeof navigator !== 'undefined' && navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (_) {}
+        const ctx = ensureAudioEngine();
+        if (!ctx) return;
+        if (!iosAudioUnlocked) {
+          iosAudioUnlocked = true;
+          try {
+            const silent = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = silent;
+            src.connect(ctx.destination);
+            src.start(0);
+          } catch (_) {}
+          warmPreloadStyle(ctx, state.guitarSound);
+        }
+      }
+      window.addEventListener('touchstart', unlockIosAudio, { passive: true });
+      window.addEventListener('pointerdown', unlockIosAudio, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+          try { audioCtx.resume(); } catch (_) {}
+        }
+      });
 
       function stopAllAudio() {
         if (!audioCtx) return;
@@ -941,6 +1067,11 @@
         return node;
       }
 
+      function bindMouseHover(node, onEnter, onLeave) {
+        node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') onEnter(); });
+        node.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') onLeave(); });
+      }
+
       const fretDeg = (f) => -90 + f * 30;
       function polar(r, deg) {
         const rad = (deg * Math.PI) / 180;
@@ -1077,8 +1208,7 @@
             d: arcWedgePath(R_HUB, R_OUTER, fretDeg(f - 0.5), fretDeg(f + 0.5)),
             fill: 'transparent', class: 'wedge-hit'
           });
-          wedge.addEventListener('mouseenter', () => setHoveredFret(f));
-          wedge.addEventListener('mouseleave', () => setHoveredFret(null));
+          bindMouseHover(wedge, () => setHoveredFret(f), () => setHoveredFret(null));
           wedge.addEventListener('click', () => togglePinnedFret(f));
           wedgesG.appendChild(wedge);
           fbWedgeOverlayEls.push(wedge);
@@ -1105,14 +1235,14 @@
             const pitch = (s.openPitch + f) % 12;
             const pos = polar(s.radius, fretDeg(f));
             const g = el('g', { transform: `translate(${pos.x.toFixed(2)}, ${pos.y.toFixed(2)})`, class: 'note-btn' });
+            g.appendChild(el('circle', { cx: 0, cy: 0, r: 13, fill: 'transparent' }));
             g.appendChild(el('circle', { cx: 0, cy: 0, r: 9.5, fill: PALETTE.obsidian, opacity: 0.88 }));
             g.appendChild(el('text', {
               x: 0, y: 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central',
               'font-size': 12, 'font-weight': 600, fill: '#F3F4F6', 'pointer-events': 'none'
             }, BASE_ALL_NOTES[pitch]));
             g.addEventListener('click', (e) => { e.stopPropagation(); playMidi(s.midi + f); togglePinnedFret(f); });
-            g.addEventListener('mouseenter', () => setHoveredFret(f));
-            g.addEventListener('mouseleave', () => setHoveredFret(null));
+            bindMouseHover(g, () => setHoveredFret(f), () => setHoveredFret(null));
             fbAllNotesGroup.appendChild(g);
           }
         });
@@ -1127,8 +1257,7 @@
             'font-size': f === 0 ? 12 : 13, 'font-weight': f === 0 ? 700 : 600,
             fill: f === 0 ? PALETTE.gold : '#E5E7EB', style: 'cursor: pointer;'
           }, f === 0 ? 'open / 12' : String(f));
-          lbl.addEventListener('mouseenter', () => setHoveredFret(f));
-          lbl.addEventListener('mouseleave', () => setHoveredFret(null));
+          bindMouseHover(lbl, () => setHoveredFret(f), () => setHoveredFret(null));
           lbl.addEventListener('click', () => togglePinnedFret(f));
           rootG.appendChild(lbl);
           fbBezelLabelEls.push(lbl);
@@ -1224,6 +1353,7 @@
             const posG = el('g', { transform: `translate(${pos.x.toFixed(2)}, ${pos.y.toFixed(2)})` });
             const counterG = el('g', { class: 'rot-smooth note-btn' });
 
+            const hit = el('circle', { cx: 0, cy: 0, r: 14, fill: 'transparent' });
             const circle = el('circle', {
               cx: 0, cy: 0, r: 10.5, fill: PALETTE.noteWhite, stroke: '#101114', 'stroke-width': 1.4
             });
@@ -1231,6 +1361,7 @@
               x: 0, y: 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central',
               'font-size': 12, 'font-weight': 800, fill: PALETTE.noteTextDark, 'pointer-events': 'none'
             }, '');
+            counterG.appendChild(hit);
             counterG.appendChild(circle);
             counterG.appendChild(txt);
             posG.appendChild(counterG);
@@ -1247,8 +1378,7 @@
               playMidi(s.midi + actualFret);
               togglePinnedFret(actualFret);
             });
-            counterG.addEventListener('mouseenter', () => setHoveredFret((baseFret + getEffectiveParentMajorKey()) % 12));
-            counterG.addEventListener('mouseleave', () => setHoveredFret(null));
+            bindMouseHover(counterG, () => setHoveredFret((baseFret + getEffectiveParentMajorKey()) % 12), () => setHoveredFret(null));
           }
         });
       }
@@ -1727,8 +1857,7 @@
           const colRect = el('rect', {
             x: x, y: BP_TOP, width: BP_COL_W, height: BP_NECK_H, fill: 'transparent', class: 'fret-col'
           });
-          colRect.addEventListener('mouseenter', () => setHoveredFret(f % 12));
-          colRect.addEventListener('mouseleave', () => setHoveredFret(null));
+          bindMouseHover(colRect, () => setHoveredFret(f % 12), () => setHoveredFret(null));
           colRect.addEventListener('click', () => togglePinnedFret(f % 12));
           linSvg.appendChild(colRect);
           linFretCols.push({ f, rect: colRect });
@@ -1740,8 +1869,7 @@
             'font-size': 13, 'font-weight': (f === 0 || f === 12) ? 700 : 500,
             fill: '#D1D5DB', style: 'cursor: pointer;'
           }, f === 0 ? 'open' : String(f));
-          lbl.addEventListener('mouseenter', () => setHoveredFret(f % 12));
-          lbl.addEventListener('mouseleave', () => setHoveredFret(null));
+          bindMouseHover(lbl, () => setHoveredFret(f % 12), () => setHoveredFret(null));
           lbl.addEventListener('click', () => togglePinnedFret(f % 12));
           linSvg.appendChild(lbl);
           linFretLabels.push({ f, lbl });
@@ -1917,14 +2045,14 @@
 
             if (!isCagedMode) {
               const g = el('g', { transform: `translate(${cx.toFixed(1)}, ${y.toFixed(1)})`, class: 'note-btn' });
+              g.appendChild(el('circle', { cx: 0, cy: 0, r: 15, fill: 'transparent' }));
               g.appendChild(el('circle', { cx: 0, cy: 0, r: 10.5, fill: PALETTE.obsidian, opacity: 0.9 }));
               g.appendChild(el('text', {
                 x: 0, y: 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central',
                 'font-size': 12, 'font-weight': 600, fill: '#F3F4F6', 'pointer-events': 'none'
               }, BASE_ALL_NOTES[pitch]));
               g.addEventListener('click', (e) => { e.stopPropagation(); playMidi(s.midi + f); togglePinnedFret(f % 12); });
-              g.addEventListener('mouseenter', () => setHoveredFret(f % 12));
-              g.addEventListener('mouseleave', () => setHoveredFret(null));
+              bindMouseHover(g, () => setHoveredFret(f % 12), () => setHoveredFret(null));
               linNotesGroup.appendChild(g);
               continue;
             }
@@ -1940,6 +2068,7 @@
             const g = el('g', {
               transform: `translate(${cx.toFixed(1)}, ${y.toFixed(1)})`, class: 'note-btn', opacity: finalOpacity
             });
+            g.appendChild(el('circle', { cx: 0, cy: 0, r: 15, fill: 'transparent' }));
             g.appendChild(el('circle', {
               cx: 0, cy: 0, r: (11.5 * app.rScale).toFixed(1),
               fill: app.fill, stroke: app.stroke, 'stroke-width': app.isGhost ? 1.25 : 1.5
@@ -1951,8 +2080,7 @@
             }, app.label));
 
             g.addEventListener('click', (e) => { e.stopPropagation(); playMidi(s.midi + f); togglePinnedFret(f % 12); });
-            g.addEventListener('mouseenter', () => setHoveredFret(f % 12));
-            g.addEventListener('mouseleave', () => setHoveredFret(null));
+            bindMouseHover(g, () => setHoveredFret(f % 12), () => setHoveredFret(null));
             linNotesGroup.appendChild(g);
           }
         });
@@ -2435,6 +2563,22 @@
         pin13Btn.style.color = is13Pinned ? '#101114' : '';
         pin13Btn.style.borderColor = is13Pinned ? PALETTE.gold : '';
 
+        const mobPlay = document.getElementById('mob-play');
+        const mobSnd = document.getElementById('mob-snd');
+        if (mobPlay) {
+          if (state.layerMode === 'modes') {
+            const m = MODES[state.modeIdx];
+            mobPlay.textContent = `▶ ${pObj.chromatic[getModeTonicPitch()]} ${m.name}`;
+          } else if (chordMode) {
+            mobPlay.textContent = `🔊 ${chordInfo.symbol} (${chordInfo.roman})`;
+          } else {
+            mobPlay.textContent = `🔊 ${pObj.label}-${state.layerMode === 'penta' ? 'Penta' : 'Dur'}`;
+          }
+        }
+        if (mobSnd) {
+          mobSnd.textContent = state.guitarSound === 'electric' ? '⚡' : (state.guitarSound === 'acoustic' ? '🎸' : '🔇');
+        }
+
         renderModesBar();
         renderChordStrip();
         renderLegendAndGuide(chordInfo);
@@ -2738,21 +2882,30 @@
         cagedBar.appendChild(b);
       });
 
-      // Dark / Light Mode Toggle
+      // Dark / Light Mode Toggle (+ iOS Safari status bar theme-color sync)
       const themeBtn = document.getElementById('btn-theme');
+      const metaThemeColor = document.getElementById('meta-theme-color');
       themeBtn.addEventListener('click', () => {
         const root = document.documentElement;
         const isDark = root.getAttribute('data-theme') === 'dark';
         root.setAttribute('data-theme', isDark ? 'light' : 'dark');
         themeBtn.textContent = isDark ? '🌙 Dark' : '☀️ Hell';
+        if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#f5f6f8' : '#0b0c10');
       });
 
-      document.getElementById('btn-prev').addEventListener('click', () => { stopAllTimers(); stepKey(-1); });
-      document.getElementById('btn-next').addEventListener('click', () => { stopAllTimers(); stepKey(1); });
-      document.getElementById('btn-auto').addEventListener('click', toggleAuto);
-      document.getElementById('btn-fifth').addEventListener('click', stepFifth);
-      document.getElementById('btn-demo').addEventListener('click', toggleVideoDemo);
-      document.getElementById('btn-stop').addEventListener('click', () => {
+      // Mobile Cadences Collapse Toggle (iPhone)
+      const toggleCadBtn = document.getElementById('btn-toggle-cadences');
+      if (toggleCadBtn) {
+        let cadOpen = true;
+        toggleCadBtn.addEventListener('click', () => {
+          cadOpen = !cadOpen;
+          cadenceStrip.classList.toggle('max-sm:hidden', !cadOpen);
+          toggleCadBtn.setAttribute('aria-expanded', String(cadOpen));
+          toggleCadBtn.textContent = cadOpen ? 'Einklappen ▴' : 'Kadenzen ▾';
+        });
+      }
+
+      const handleGlobalStop = () => {
         stopAllTimers();
         stopAllAudio();
         state.customChord = null;
@@ -2760,10 +2913,36 @@
         document.getElementById('video-caption').textContent =
           '12-Bund-Zyklus, Quintenzirkel, CAGED-Griffbrett, alle 7 Moden, Triads, Jazz & Blues-/Rock-/Jazz-Kadenzen.';
         applyVisualState();
-      });
+      };
+
+      document.getElementById('btn-prev').addEventListener('click', () => { stopAllTimers(); stepKey(-1); });
+      document.getElementById('btn-next').addEventListener('click', () => { stopAllTimers(); stepKey(1); });
+      document.getElementById('btn-auto').addEventListener('click', toggleAuto);
+      document.getElementById('btn-fifth').addEventListener('click', stepFifth);
+      document.getElementById('btn-demo').addEventListener('click', toggleVideoDemo);
+      document.getElementById('btn-stop').addEventListener('click', handleGlobalStop);
       document.getElementById('btn-pin-13').addEventListener('click', () => { stopAllTimers(); togglePinnedFret(1); });
       document.getElementById('btn-play-chord').addEventListener('click', playActiveChord);
       document.getElementById('btn-play-mode').addEventListener('click', playActiveModeScale);
+
+      // iPhone Bottom Thumb Dock Actions
+      document.getElementById('mob-prev').addEventListener('click', () => { stopAllTimers(); stepKey(-1); });
+      document.getElementById('mob-next').addEventListener('click', () => { stopAllTimers(); stepKey(1); });
+      document.getElementById('mob-stop').addEventListener('click', handleGlobalStop);
+      document.getElementById('mob-play').addEventListener('click', () => {
+        if (state.layerMode === 'modes') playActiveModeScale();
+        else if (isChordLayer()) playActiveChord();
+        else playMidi(52 + ((getModeTonicPitch() - 4 + 12) % 12));
+      });
+      document.getElementById('mob-snd').addEventListener('click', () => {
+        const order = ['electric', 'acoustic', 'off'];
+        const next = order[(order.indexOf(state.guitarSound) + 1) % order.length];
+        state.guitarSound = next;
+        applyVisualState();
+        if (next === 'off') stopAllAudio();
+        else if (isChordLayer()) playActiveChord();
+        else playMidi(52 + ((getModeTonicPitch() - 4 + 12) % 12));
+      });
 
       document.getElementById('btn-ghosts').addEventListener('click', () => {
         state.showScaleGhosts = !state.showScaleGhosts;
