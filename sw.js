@@ -1,8 +1,10 @@
-const CACHE_NAME = 'fretboard-cycle-v1';
+const CACHE_NAME = 'fretboard-cycle-v2-hd';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './audio/samples-electric.js',
+  './audio/samples-acoustic.js',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png'

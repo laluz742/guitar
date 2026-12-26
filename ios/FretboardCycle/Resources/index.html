@@ -566,6 +566,10 @@
     </div>
   </nav>
 
+  <!-- 44.1 kHz Stereo HD Guitar Multisamples (19 anchors, ±1 semitone max, MuseScore Lossless — zero CORS in iOS WKWebView & offline PWA) -->
+  <script src="./audio/samples-electric.js"></script>
+  <script src="./audio/samples-acoustic.js"></script>
+
   <script>
     (() => {
       const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -939,61 +943,61 @@
           comp.release.value = 0.15;
           comp.connect(masterOutGain);
 
-          // Warm Concert Hall Reverb (for Acoustic)
+          // Warm Concert Hall Reverb (for HD Stereo Acoustic)
           const roomRev = audioCtx.createConvolver();
-          roomRev.buffer = makeRoomImpulse(audioCtx, 2.25, 2.2);
+          roomRev.buffer = makeRoomImpulse(audioCtx, 2.4, 2.15);
           const roomHp = audioCtx.createBiquadFilter();
-          roomHp.type = 'highpass'; roomHp.frequency.value = 180;
+          roomHp.type = 'highpass'; roomHp.frequency.value = 165;
           const roomLp = audioCtx.createBiquadFilter();
-          roomLp.type = 'lowpass'; roomLp.frequency.value = 2900;
+          roomLp.type = 'lowpass'; roomLp.frequency.value = 3400;
           roomRev.connect(roomHp);
           roomHp.connect(roomLp);
           roomLp.connect(comp);
 
-          // Lush Wide-Stereo Studio Room + Spring/Hall Reverb (for John Mayer Electric — unchanged!)
+          // Lush Wide-Stereo Studio Room + Spring/Hall Reverb (for John Mayer Electric)
           const springRev = audioCtx.createConvolver();
-          springRev.buffer = makeSpringReverbImpulse(audioCtx, 2.6, 2.05);
+          springRev.buffer = makeSpringReverbImpulse(audioCtx, 2.75, 2.0);
           const springHp = audioCtx.createBiquadFilter();
-          springHp.type = 'highpass'; springHp.frequency.value = 150;
+          springHp.type = 'highpass'; springHp.frequency.value = 145;
           const springLp = audioCtx.createBiquadFilter();
-          springLp.type = 'lowpass'; springLp.frequency.value = 3100;
+          springLp.type = 'lowpass'; springLp.frequency.value = 3200;
           springRev.connect(springHp);
           springHp.connect(springLp);
           springLp.connect(comp);
 
-          // --- BALANCED FINGERSTYLE ACOUSTIC CHAIN (Rich Woody Mids + Smooth Silky Highs) ---
+          // --- HD FINGERSTYLE ACOUSTIC CHAIN (Woody Resonance + Silky Natural Air) ---
           acousticBus = audioCtx.createGain();
-          acousticBus.gain.value = 0.96;
+          acousticBus.gain.value = 0.98;
 
           const acHp = audioCtx.createBiquadFilter();
-          acHp.type = 'highpass'; acHp.frequency.value = 76; acHp.Q.value = 0.7;
+          acHp.type = 'highpass'; acHp.frequency.value = 72; acHp.Q.value = 0.7;
 
-          // Warm rosewood low-mid body (~205 Hz)
+          // Warm dreadnought / rosewood air & body (~195 Hz)
           const acLowMid = audioCtx.createBiquadFilter();
-          acLowMid.type = 'peaking'; acLowMid.frequency.value = 205; acLowMid.Q.value = 0.9; acLowMid.gain.value = 1.8;
+          acLowMid.type = 'peaking'; acLowMid.frequency.value = 195; acLowMid.Q.value = 0.85; acLowMid.gain.value = 1.6;
 
-          // Full, singing spruce/mahogany midrange presence (~480 Hz)
+          // Singing spruce/mahogany midrange warmth (~450 Hz)
           const acMid = audioCtx.createBiquadFilter();
-          acMid.type = 'peaking'; acMid.frequency.value = 480; acMid.Q.value = 0.85; acMid.gain.value = 2.4;
+          acMid.type = 'peaking'; acMid.frequency.value = 450; acMid.Q.value = 0.85; acMid.gain.value = 1.8;
 
-          // Tame harsh steel-string highs smoothly (> 3 kHz)
+          // Smooth silk top-end contour (> 3.6 kHz — preserves natural shimmer without harshness)
           const acHiTame = audioCtx.createBiquadFilter();
-          acHiTame.type = 'highshelf'; acHiTame.frequency.value = 3000; acHiTame.gain.value = -2.6;
+          acHiTame.type = 'highshelf'; acHiTame.frequency.value = 3600; acHiTame.gain.value = -1.4;
 
-          // Gentle natural top-end rolloff (silky, zero harshness)
+          // Natural studio condenser mic rolloff
           const acLp = audioCtx.createBiquadFilter();
-          acLp.type = 'lowpass'; acLp.frequency.value = 3900; acLp.Q.value = 0.55;
+          acLp.type = 'lowpass'; acLp.frequency.value = 4900; acLp.Q.value = 0.55;
 
-          // Gentle optical studio compressor so fingerpicked notes sing evenly
+          // Gentle optical studio compressor so fingerpicked notes bloom evenly
           const acComp = audioCtx.createDynamicsCompressor();
           acComp.threshold.value = -18;
           acComp.knee.value = 16;
-          acComp.ratio.value = 2.6;
-          acComp.attack.value = 0.014;
-          acComp.release.value = 0.2;
+          acComp.ratio.value = 2.4;
+          acComp.attack.value = 0.015;
+          acComp.release.value = 0.22;
 
           const acDry = audioCtx.createGain(); acDry.gain.value = 0.88;
-          const acWet = audioCtx.createGain(); acWet.gain.value = 0.44;
+          const acWet = audioCtx.createGain(); acWet.gain.value = 0.46;
 
           acousticBus.connect(acHp);
           acHp.connect(acLowMid);
@@ -1006,33 +1010,33 @@
           acComp.connect(acWet);
           acWet.connect(roomRev);
 
-          // --- WARM VELVETY JOHN MAYER NECK-PICKUP ELECTRIC CHAIN + LUSH 3D ROOM ---
+          // --- HD WARM VELVETY JOHN MAYER NECK-PICKUP ELECTRIC CHAIN + LUSH 3D ROOM ---
           electricBus = audioCtx.createGain();
           electricBus.gain.value = 0.98;
 
           const jmHp = audioCtx.createBiquadFilter();
-          jmHp.type = 'highpass'; jmHp.frequency.value = 78; jmHp.Q.value = 0.65;
+          jmHp.type = 'highpass'; jmHp.frequency.value = 74; jmHp.Q.value = 0.65;
 
           // Warm woody Strat neck-pickup low-mid body (~200 Hz)
           const jmWood = audioCtx.createBiquadFilter();
-          jmWood.type = 'peaking'; jmWood.frequency.value = 200; jmWood.Q.value = 0.85; jmWood.gain.value = 2.6;
+          jmWood.type = 'peaking'; jmWood.frequency.value = 200; jmWood.Q.value = 0.85; jmWood.gain.value = 2.4;
 
           // Gentle Blackface vocal contour (~500 Hz)
           const jmScoop = audioCtx.createBiquadFilter();
-          jmScoop.type = 'peaking'; jmScoop.frequency.value = 500; jmScoop.Q.value = 1.1; jmScoop.gain.value = -1.5;
+          jmScoop.type = 'peaking'; jmScoop.frequency.value = 500; jmScoop.Q.value = 1.1; jmScoop.gain.value = -1.3;
 
           // Ultra-clean velvety tube warmth (no harsh clipping!)
           const jmTube = audioCtx.createWaveShaper();
-          jmTube.curve = makeTubeBreakupCurve(1.08);
+          jmTube.curve = makeTubeBreakupCurve(1.06);
           jmTube.oversample = '2x';
 
-          // Silky warm 12" speaker cabinet lowpass (~2.55 kHz)
+          // Silky warm 12" speaker cabinet lowpass (~2.75 kHz)
           const jmCab = audioCtx.createBiquadFilter();
-          jmCab.type = 'lowpass'; jmCab.frequency.value = 2550; jmCab.Q.value = 0.55;
+          jmCab.type = 'lowpass'; jmCab.frequency.value = 2750; jmCab.Q.value = 0.55;
 
-          // Balanced dry + generous lush stereo room/hall reverb send!
+          // Balanced dry + generous lush stereo studio room/spring reverb send
           const jmDry = audioCtx.createGain(); jmDry.gain.value = 0.84;
-          const jmWet = audioCtx.createGain(); jmWet.gain.value = 0.72;
+          const jmWet = audioCtx.createGain(); jmWet.gain.value = 0.70;
 
           electricBus.connect(jmHp);
           jmHp.connect(jmWood);
@@ -1080,6 +1084,21 @@
         }
       });
 
+      function releaseChordVoices(fadeSec = 0.14) {
+        if (!audioCtx || activeVoices.size === 0) return;
+        const now = audioCtx.currentTime;
+        activeVoices.forEach((v) => {
+          if (!v.isChord) return;
+          try {
+            v.gain.gain.cancelScheduledValues(now);
+            v.gain.gain.setValueAtTime(Math.max(v.gain.gain.value, 0.001), now);
+            v.gain.gain.exponentialRampToValueAtTime(0.0001, now + fadeSec);
+            v.src.stop(now + fadeSec + 0.02);
+          } catch (_) {}
+          activeVoices.delete(v);
+        });
+      }
+
       function stopAllAudio() {
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
@@ -1101,8 +1120,16 @@
         }
       }
 
-      function getNearestAnchor(midi) {
-        const anchors = STUDIO_GUITAR_SAMPLES.anchors;
+      function getSampleBank(style) {
+        const hd = window.STUDIO_GUITAR_HD;
+        if (hd && hd.anchors && hd[style]) return { anchors: hd.anchors, map: hd[style], isHd: true };
+        if (STUDIO_GUITAR_SAMPLES && STUDIO_GUITAR_SAMPLES[style]) {
+          return { anchors: STUDIO_GUITAR_SAMPLES.anchors, map: STUDIO_GUITAR_SAMPLES[style], isHd: false };
+        }
+        return null;
+      }
+
+      function getNearestAnchor(midi, anchors) {
         let best = anchors[0];
         let bestDist = Math.abs(midi - best);
         for (let i = 1; i < anchors.length; i++) {
@@ -1113,9 +1140,12 @@
       }
 
       function decodeAnchorBuffer(ctx, style, anchor) {
-        const key = `${style}_${anchor}`;
+        const bank = getSampleBank(style);
+        if (!bank) return Promise.resolve(null);
+        const key = `${bank.isHd ? 'hd' : 'sd'}_${style}_${anchor}`;
         if (!decodedBufferPromises.has(key)) {
-          const b64 = STUDIO_GUITAR_SAMPLES[style][String(anchor)];
+          const b64 = bank.map[String(anchor)];
+          if (!b64) return Promise.resolve(null);
           const ab = base64ToArrayBuffer(b64);
           const p = ctx.decodeAudioData(ab).catch(() => null);
           decodedBufferPromises.set(key, p);
@@ -1124,13 +1154,17 @@
       }
 
       function warmPreloadStyle(ctx, style) {
-        if (!STUDIO_GUITAR_SAMPLES) return;
-        STUDIO_GUITAR_SAMPLES.anchors.forEach((a) => decodeAnchorBuffer(ctx, style, a));
+        const bank = getSampleBank(style);
+        if (!bank) return;
+        bank.anchors.forEach((a) => decodeAnchorBuffer(ctx, style, a));
       }
 
-      function playMidi(midi, delaySec = 0, vol = 0.68) {
-        if (state.guitarSound === 'off' || !STUDIO_GUITAR_SAMPLES) return;
+      function playMidi(midi, delaySec = 0, vol = 0.68, opts = {}) {
+        if (state.guitarSound === 'off') return;
         try {
+          const style = state.guitarSound;
+          const bank = getSampleBank(style);
+          if (!bank) return;
           const ctx = ensureAudioEngine();
           if (!ctx) return;
           // Restore master output cleanly if previously silenced via Stop button
@@ -1139,9 +1173,10 @@
             masterOutGain.gain.cancelScheduledValues(now);
             masterOutGain.gain.setValueAtTime(1.0, now);
           }
-          const style = state.guitarSound;
-          const anchor = getNearestAnchor(midi);
-          const rate = Math.pow(2, (midi - anchor) / 12);
+          const anchor = getNearestAnchor(midi, bank.anchors);
+          // Subtle organic micro-detune (±1.5 cents) so chords breathe like real strings
+          const detuneCents = opts.detuneCents !== undefined ? opts.detuneCents : ((Math.random() - 0.5) * 3.0);
+          const rate = Math.pow(2, ((midi - anchor) + detuneCents / 100) / 12);
           const scheduledTime = ctx.currentTime + delaySec;
 
           decodeAnchorBuffer(ctx, style, anchor).then((buf) => {
@@ -1151,14 +1186,23 @@
             src.buffer = buf;
             src.playbackRate.value = rate;
             const gain = ctx.createGain();
-            // Electric: silky 14ms finger onset; Acoustic (Trace Bundy): crisp 3ms fingerstyle chime
-            const attackSec = (style === 'electric') ? 0.014 : 0.003;
+            // Electric: silky 12ms finger onset; Acoustic: expressive 3ms fingerstyle attack
+            const attackSec = (style === 'electric') ? 0.012 : 0.003;
             gain.gain.setValueAtTime(0.001, tStart);
             gain.gain.linearRampToValueAtTime(vol, tStart + attackSec);
-            src.connect(gain);
-            gain.connect(style === 'electric' ? electricBus : acousticBus);
 
-            const voice = { src, gain };
+            const targetBus = (style === 'electric') ? electricBus : acousticBus;
+            src.connect(gain);
+            if (typeof ctx.createStereoPanner === 'function' && opts.pan) {
+              const panner = ctx.createStereoPanner();
+              panner.pan.setValueAtTime(opts.pan, tStart);
+              gain.connect(panner);
+              panner.connect(targetBus);
+            } else {
+              gain.connect(targetBus);
+            }
+
+            const voice = { src, gain, isChord: Boolean(opts.isChord) };
             activeVoices.add(voice);
             src.onended = () => activeVoices.delete(voice);
             src.start(tStart);
@@ -1170,46 +1214,65 @@
       }
 
       function playActiveChord() {
+        releaseChordVoices(0.14);
         const info = getActiveChordInfo();
-        let baseMidi = 48 + ((info.rootPitch + 12) % 12);
-        if (baseMidi > 56) baseMidi -= 12;
+        let baseMidi = 45 + ((info.rootPitch - 9 + 12) % 12); // Natural guitar bass range A2..G#3
+        if (baseMidi > 55) baseMidi -= 12;
+        if (baseMidi < 40) baseMidi += 12;
+
         let notes;
         if (info.count === 4) {
-          // Open Drop-3 4-voice Guitar voicing (1 - 5 - 7 - 3)
-          notes = info.ch.chordIvs.slice(0, 4).map((iv, r) => baseMidi + iv + (r === 1 ? 12 : 0));
-        } else {
-          // Classic playable acoustic/electric triad voicing (1 - 5 - 1' - 3')
+          // Lush open Drop-3 Guitar Voicing (Root – 7 – 3' – 5')
+          const ivs = info.ch.chordIvs;
           notes = [
-            baseMidi + info.ch.chordIvs[0],
-            baseMidi + info.ch.chordIvs[2],
-            baseMidi + info.ch.chordIvs[0] + 12,
-            baseMidi + info.ch.chordIvs[1] + 12
+            baseMidi + ivs[0],
+            baseMidi + ivs[3],
+            baseMidi + ivs[1] + 12,
+            baseMidi + ivs[2] + 12
+          ];
+          if (baseMidi + ivs[0] <= 47) notes.push(baseMidi + ivs[0] + 24);
+        } else {
+          // Rich 5-string playable guitar triad voicing (Root – 5 – 1' – 3' – 5')
+          const ivs = info.ch.chordIvs;
+          notes = [
+            baseMidi + ivs[0],
+            baseMidi + ivs[2],
+            baseMidi + ivs[0] + 12,
+            baseMidi + ivs[1] + 12,
+            baseMidi + ivs[2] + 12
           ];
         }
-        notes.sort((a, b) => a - b);
-        const vels = [0.56, 0.46, 0.48, 0.54];
+        notes = [...new Set(notes)].sort((a, b) => a - b);
+
+        // Natural acoustic/electric downstroke contour + subtle stereo string spread
+        const n = notes.length;
         let tOffset = 0;
         notes.forEach((m, i) => {
-          playMidi(m, tOffset, vels[i] || 0.48);
-          tOffset += 0.032 + Math.random() * 0.012;
+          const frac = n > 1 ? i / (n - 1) : 0.5;
+          const pan = -0.18 + frac * 0.40; // Low strings slightly left, treble slightly right
+          const vel = (i === 0 ? 0.54 : (i === n - 1 ? 0.50 : 0.42)) + (Math.random() - 0.5) * 0.03;
+          playMidi(m, tOffset, vel, { pan, isChord: true });
+          // Organic strum timing (slightly faster on bass, gentle bloom into treble)
+          tOffset += 0.026 + frac * 0.012 + Math.random() * 0.008;
         });
       }
 
       function playActiveModeScale() {
         stopAllTimers();
+        releaseChordVoices(0.12);
         const mode = MODES[state.modeIdx];
         const tonic = getModeTonicPitch();
         let baseMidi = 52 + ((tonic - 4 + 12) % 12);
         if (baseMidi > 61) baseMidi -= 12;
 
-        // Low root bass note so modal color is immediately audible
-        playMidi(baseMidi - 12, 0, 0.6);
+        // Low warm root bass drone so modal color is immediately audible
+        playMidi(baseMidi - 12, 0, 0.56, { pan: -0.12, isChord: true });
 
         const seq = [...mode.intervals, 12];
         seq.forEach((iv, i) => {
           const t = setTimeout(() => {
-            const accent = (i === 0 || i === seq.length - 1 || i === mode.charDegIdx) ? 0.68 : 0.54;
-            playMidi(baseMidi + iv, 0, accent);
+            const accent = (i === 0 || i === seq.length - 1 || i === mode.charDegIdx) ? 0.66 : 0.52;
+            playMidi(baseMidi + iv, 0, accent, { pan: 0.08 });
           }, 90 + i * 330);
           state.modePlayTimers.push(t);
         });
