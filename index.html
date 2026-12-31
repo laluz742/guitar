@@ -100,11 +100,14 @@
     .max-w-lg { max-width: 32rem; }
     .max-w-6xl { max-width: 72rem; }
     .max-w-\[260px\] { max-width: 260px; }
+    .max-w-\[270px\] { max-width: 270px; }
     .max-w-\[290px\] { max-width: 290px; }
     .max-w-\[310px\] { max-width: 310px; }
+    .max-w-\[335px\] { max-width: 335px; }
     .max-w-\[360px\] { max-width: 360px; }
     .max-w-\[400px\] { max-width: 400px; }
     .max-w-\[500px\] { max-width: 500px; }
+    .max-h-\[215px\] { max-height: 215px; }
     .aspect-square { aspect-ratio: 1 / 1; }
     .flex-1 { flex: 1 1 0%; }
     .flex-col { flex-direction: column; }
@@ -450,10 +453,10 @@
     </section>
 
     <!-- UNIFIED INSTRUMENTS COCKPIT: 12-Bund-Kreis + Quintenzirkel side-by-side, with Linear Fretboard directly underneath -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-stretch">
 
       <!-- Left: The Fretboard Cycle Wheel -->
-      <section class="md:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col items-center justify-between min-w-0">
+      <section class="md:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 flex flex-col items-center justify-between min-w-0">
         <div class="w-full flex items-center justify-between gap-2 mb-1">
           <h2 class="text-xs sm:text-sm font-semibold text-[var(--foreground)] truncate">
             The Fretboard Cycle <span class="font-medium text-[var(--muted-foreground)] hidden sm:inline">· tiefes E innen → hohes E außen</span>
@@ -463,12 +466,12 @@
           </span>
         </div>
 
-        <div class="w-full max-w-[400px] aspect-square relative select-none">
+        <div class="w-full max-w-[335px] aspect-square relative select-none">
           <svg id="fretboard-circle-svg" viewBox="0 0 540 540" class="w-full h-full block" role="img" aria-label="The Fretboard Cycle mit CAGED-Formen, Moden, Triads und Jazz-Vierklängen"></svg>
         </div>
 
         <!-- CAGED Filter Bar + Dynamic Legend -->
-        <div class="w-full flex flex-wrap items-center justify-between gap-1.5 pt-2 mt-1 border-t border-[var(--card-border)] text-xs">
+        <div class="w-full flex flex-wrap items-center justify-between gap-1.5 pt-1.5 mt-1 border-t border-[var(--card-border)] text-xs">
           <div class="flex flex-wrap items-center gap-1" id="caged-filter-bar">
             <span class="text-[var(--muted-foreground)] mr-0.5">CAGED:</span>
           </div>
@@ -477,7 +480,7 @@
       </section>
 
       <!-- Right: Quintenzirkel / 12-Ton-Uhr + Active Tones -->
-      <section class="md:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col items-center justify-between min-w-0">
+      <section class="md:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 flex flex-col items-center justify-between min-w-0">
         <div class="w-full flex items-center justify-between gap-2 mb-1">
           <div class="min-w-0">
             <h2 id="right-wheel-title" class="text-xs sm:text-sm font-semibold text-[var(--foreground)] truncate">Quintenzirkel (Diatonischer Bogen)</h2>
@@ -492,7 +495,7 @@
         </div>
 
         <!-- Quintenzirkel SVG -->
-        <div id="cof-wrap" class="w-full max-w-[310px] aspect-square relative select-none">
+        <div id="cof-wrap" class="w-full max-w-[270px] aspect-square relative select-none">
           <svg id="cof-svg" viewBox="0 0 380 380" class="w-full h-full block" role="img" aria-label="Interaktiver Quintenzirkel mit Dur-, Moll-Tonarten und Stufen"></svg>
         </div>
 
@@ -501,7 +504,7 @@
           <svg id="scale-circle-svg" viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Chromatischer Tonleiter- und Akkord-Kreis"></svg>
         </div>
 
-        <div class="w-full pt-2 mt-1 border-t border-[var(--card-border)] space-y-1.5">
+        <div class="w-full pt-1.5 mt-1 border-t border-[var(--card-border)] space-y-1">
           <div class="flex items-center justify-between text-xs gap-2">
             <span class="text-[var(--muted-foreground)]"><strong id="active-scale-title" class="text-[var(--foreground)]">C-Dur</strong></span>
             <span id="interval-formula" class="font-mono text-[var(--muted-foreground)]">G–G–H–G–G–G–H</span>
@@ -512,10 +515,10 @@
     </div>
 
     <!-- LINEAR FRETBOARD RIGHT BELOW THE CIRCLES: THE CAGED BLUEPRINT (open - 13) -->
-    <section class="rounded-xl p-2.5 sm:p-3 border" style="background: #101114; border-color: rgba(229, 194, 103, 0.35);">
+    <section class="rounded-xl p-2 sm:p-2.5 border" style="background: #101114; border-color: rgba(229, 194, 103, 0.35);">
       <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 id="blueprint-title" class="text-sm sm:text-lg font-extrabold tracking-wider uppercase" style="color: #E5C267;">
+          <h2 id="blueprint-title" class="text-sm sm:text-base font-extrabold tracking-wider uppercase" style="color: #E5C267;">
             THE CAGED BLUEPRINT
           </h2>
           <span id="octave-hint" class="text-xs font-mono" style="color: #9CA3AF;">
@@ -532,7 +535,7 @@
 
       <div class="w-full overflow-x-auto touch-scroll-x">
         <div class="min-w-[540px] sm:min-w-0">
-          <svg id="linear-fretboard-svg" viewBox="0 0 860 278" class="w-full h-auto block select-none" role="img" aria-label="The CAGED Blueprint – lineares Gitarren-Griffbrett von open bis Bund 13"></svg>
+          <svg id="linear-fretboard-svg" viewBox="0 0 860 278" class="w-full h-auto max-h-[215px] block select-none" role="img" aria-label="The CAGED Blueprint – lineares Gitarren-Griffbrett von open bis Bund 13"></svg>
         </div>
       </div>
     </section>
