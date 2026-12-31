@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fretboard-cycle-v2-hd';
+const CACHE_NAME = 'fretboard-cycle-v3-compact';
 const ASSETS = [
   './',
   './index.html',

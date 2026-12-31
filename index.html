@@ -70,6 +70,8 @@
     .mb-2 { margin-bottom: 0.5rem; }
     .p-0 { padding: 0; }
     .p-0\.5 { padding: 0.125rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
     .p-3 { padding: 0.75rem; }
     .p-3\.5 { padding: 0.875rem; }
     .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
@@ -79,9 +81,11 @@
     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
     .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
     .pt-2 { padding-top: 0.5rem; }
     .pt-3 { padding-top: 0.75rem; }
     .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
     .pb-3 { padding-bottom: 0.75rem; }
     .w-3 { width: 0.75rem; }
     .w-7 { width: 1.75rem; }
@@ -95,8 +99,11 @@
     .max-w-full { max-width: 100%; }
     .max-w-lg { max-width: 32rem; }
     .max-w-6xl { max-width: 72rem; }
+    .max-w-\[260px\] { max-width: 260px; }
     .max-w-\[290px\] { max-width: 290px; }
+    .max-w-\[310px\] { max-width: 310px; }
     .max-w-\[360px\] { max-width: 360px; }
+    .max-w-\[400px\] { max-width: 400px; }
     .max-w-\[500px\] { max-width: 500px; }
     .aspect-square { aspect-ratio: 1 / 1; }
     .flex-1 { flex: 1 1 0%; }
@@ -105,6 +112,7 @@
     .shrink-0 { flex-shrink: 0; }
     .items-center { align-items: center; }
     .items-start { align-items: flex-start; }
+    .items-stretch { align-items: stretch; }
     .items-baseline { align-items: baseline; }
     .justify-between { justify-content: space-between; }
     .justify-center { justify-content: center; }
@@ -117,7 +125,9 @@
     .gap-4 { gap: 1rem; }
     .gap-x-3 { column-gap: 0.75rem; }
     .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
     .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
     .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
     .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
     .overflow-x-auto { overflow-x: auto; }
@@ -131,13 +141,14 @@
     /* Typography, Colors, Borders & Effects */
     .text-xs { font-size: 0.75rem; line-height: 1rem; }
     .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-base { font-size: 1rem; line-height: 1.35rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.5rem; }
     .font-medium { font-weight: 500; }
     .font-semibold { font-weight: 600; }
     .font-bold { font-weight: 700; }
     .font-extrabold { font-weight: 800; }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .leading-relaxed { line-height: 1.625; }
+    .leading-relaxed { line-height: 1.55; }
     .tracking-tight { letter-spacing: -0.025em; }
     .tracking-wider { letter-spacing: 0.05em; }
     .uppercase { text-transform: uppercase; }
@@ -176,15 +187,19 @@
     }
     @media (min-width: 640px) {
       .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
       .sm\:items-end { align-items: flex-end; }
       .sm\:hidden { display: none; }
       .sm\:inline { display: inline; }
       .sm\:inline-block { display: inline-block; }
       .sm\:min-w-0 { min-width: 0; }
+      .sm\:p-2\.5 { padding: 0.625rem; }
+      .sm\:p-3 { padding: 0.75rem; }
       .sm\:p-4 { padding: 1rem; }
       .sm\:p-5 { padding: 1.25rem; }
       .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
       .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.5rem; }
       .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
       .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
     }
@@ -197,16 +212,16 @@
     }
 
     .safe-shell {
-      padding-left: max(0.75rem, env(safe-area-inset-left));
-      padding-right: max(0.75rem, env(safe-area-inset-right));
-      padding-top: max(0.85rem, env(safe-area-inset-top));
-      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+      padding-left: max(0.65rem, env(safe-area-inset-left));
+      padding-right: max(0.65rem, env(safe-area-inset-right));
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
     }
     @media (min-width: 640px) {
       .safe-shell {
-        padding-left: max(1.25rem, env(safe-area-inset-left));
-        padding-right: max(1.25rem, env(safe-area-inset-right));
-        padding-top: max(1.25rem, env(safe-area-inset-top));
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-top: max(0.65rem, env(safe-area-inset-top));
       }
     }
     @media (max-width: 767px) {
@@ -276,78 +291,78 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden transition-colors duration-200">
-  <div class="max-w-6xl mx-auto safe-shell space-y-4 min-w-0">
+  <div class="max-w-6xl mx-auto safe-shell space-y-2.5 min-w-0">
 
-    <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 pb-3 border-b border-[var(--border)] min-w-0">
+    <!-- Compact Single-Row Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--border)] min-w-0">
       <div class="min-w-0 flex-1">
-        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
-          The Fretboard Cycle · Quintenzirkel &amp; CAGED Blueprint
+        <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)]">
+          The Fretboard Cycle · Quintenzirkel &amp; CAGED
         </h1>
-        <p id="video-caption" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5 break-words">
-          12-Bund-Zyklus, Quintenzirkel, CAGED-Griffbrett, alle 7 Moden, Triads, Jazz &amp; typische Kadenzen.
+        <p id="video-caption" class="text-xs text-[var(--muted-foreground)] mt-0.5 break-words">
+          12-Bund-Zyklus, Quintenzirkel, CAGED-Griffbrett, 7 Moden, Triads, Jazz &amp; Kadenzen.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
         <button id="btn-demo" type="button"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-          ▶ Video-Demo (C → F)
+          class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          ▶ Demo
         </button>
         <button id="btn-stop" type="button"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--error)] transition cursor-pointer"
+          class="px-2 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--error)] transition cursor-pointer"
           title="Alle Wiedergaben, Demos und ausklingenden Töne sofort stoppen (Esc)">
           ⏹ Stopp
         </button>
         <button id="btn-pin-13" type="button" aria-pressed="false"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer"
+          class="px-2 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer"
           title="Bund 1 = 13 wie im Video hervorheben">
           1 = 13
         </button>
         <!-- Guitar Sound Engine Selector -->
         <div class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="Gitarren-Sound">
-          <button id="snd-acoustic" type="button" class="px-2 py-1 rounded-md font-medium cursor-pointer transition" title="Akustikgitarre (Fingerstyle Steel-String mit warmen Mitten &amp; Konzertsaal)">🎸 Akustik</button>
-          <button id="snd-electric" type="button" class="px-2 py-1 rounded-md font-medium cursor-pointer transition" title="E-Gitarre im John-Mayer-Stil (warmer Neck-Pickup &amp; 3D-Raum)">⚡ E-Gitarre</button>
-          <button id="snd-off" type="button" class="px-2 py-1 rounded-md font-medium cursor-pointer transition" title="Ton stumm">🔇</button>
+          <button id="snd-acoustic" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer transition" title="Akustikgitarre (HD Stereo Fingerstyle)">🎸 Akustik</button>
+          <button id="snd-electric" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer transition" title="E-Gitarre im John-Mayer-Stil (HD Stereo)">⚡ E-Gitarre</button>
+          <button id="snd-off" type="button" class="px-2 py-0.5 rounded-md font-medium cursor-pointer transition" title="Ton stumm">🔇</button>
         </div>
         <!-- Dark / Light Mode Toggle -->
         <button id="btn-theme" type="button"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer"
+          class="px-2 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer"
           title="Zwischen Dark Mode und hellem Design umschalten">
           ☀️ Hell
         </button>
       </div>
     </header>
 
-    <!-- Controls Bar -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 min-w-0">
+    <!-- Compact Controls Cockpit -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 sm:p-2.5 space-y-1.5 min-w-0">
       <!-- Row 1: 12 Keys + Key Signature Badge -->
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
         <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Tonart:</span>
-        <div id="key-strip" class="flex flex-wrap items-center gap-1 py-0.5 min-w-0 flex-1"></div>
+        <div id="key-strip" class="flex flex-wrap items-center gap-1 min-w-0 flex-1"></div>
         <span id="key-sig-badge" class="hidden sm:inline-block text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
           0 ♯/♭
         </span>
       </div>
 
       <!-- Row 2: Rotation, Harmony Layer & View Toggles -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] min-w-0">
-        <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-[var(--card-border)] min-w-0">
+        <div class="flex flex-wrap items-center gap-1">
           <button id="btn-prev" type="button"
-            class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
-            ↺ −1 Bund
+            class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+            ↺ −1
           </button>
           <button id="btn-auto" type="button"
-            class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+            class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
             ▶ Drehen
           </button>
           <button id="btn-next" type="button"
-            class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
-            +1 Bund ↻
+            class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+            +1 ↻
           </button>
           <button id="btn-fifth" type="button"
-            class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer"
+            class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer"
             title="Einen Schritt im Quintenzirkel weiter (+7 Halbtöne / +1 ♯)">
-            +1 Quinte ↻
+            +Quinte ↻
           </button>
         </div>
 
@@ -372,36 +387,33 @@
         </div>
       </div>
 
-      <!-- Row 3: Typical Cadences Strip (Always 1-click accessible, clean multi-line wrap without clipping!) -->
-      <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5 min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 min-w-0">
+      <!-- Row 3: Compact Cadences Drawer (1-line Genre Bar; expands cleanly on click!) -->
+      <div class="pt-1.5 border-t border-[var(--card-border)] space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0">
             <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Kadenzen:</span>
             <div id="cadence-genre-bar" class="inline-flex flex-wrap rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
-              <button id="cadg-all" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Alle</button>
               <button id="cadg-blues" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Blues</button>
               <button id="cadg-rock" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Rock</button>
               <button id="cadg-pop" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Pop / Funk</button>
               <button id="cadg-jazz" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Jazz</button>
+              <button id="cadg-all" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Alle</button>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs text-[var(--muted-foreground)] hidden md:inline">Klick startet Loop · transponiert automatisch in jede Tonart</span>
-            <button id="btn-toggle-cadences" type="button" aria-expanded="true"
-              class="sm:hidden px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
-              Einklappen ▴
-            </button>
-          </div>
+          <button id="btn-toggle-cadences" type="button" aria-expanded="false"
+            class="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+            Kadenzen ▾
+          </button>
         </div>
-        <div id="cadence-strip" class="flex flex-wrap items-center gap-1.5 py-0.5 min-w-0"></div>
+        <div id="cadence-strip" class="hidden flex flex-wrap items-center gap-1.5 py-0.5 min-w-0"></div>
       </div>
 
       <!-- Row 4A (Conditional): Modes Sub-Bar -->
-      <div id="modes-bar" class="hidden pt-2 border-t border-[var(--card-border)] min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+      <div id="modes-bar" class="hidden pt-1.5 border-t border-[var(--card-border)] min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
             <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Modus:</span>
-            <div id="mode-strip" class="flex flex-wrap items-center gap-1 py-0.5 min-w-0 flex-1"></div>
+            <div id="mode-strip" class="flex flex-wrap items-center gap-1 min-w-0 flex-1"></div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs" title="Parallel: gleicher Grundton (C Dorisch = Töne von B♭-Dur) · Relativ: gleiches Griffbrett-Muster (D Dorisch in C-Dur)">
@@ -409,7 +421,7 @@
               <button id="rel-relative" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Relativ</button>
             </div>
             <button id="btn-play-mode" type="button"
-              class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+              class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
               ▶ Modus hören
             </button>
           </div>
@@ -417,19 +429,19 @@
       </div>
 
       <!-- Row 4B (Conditional): Diatonic Harmonized Chords Strip (Triads / Jazz) -->
-      <div id="harmony-bar" class="hidden pt-2 border-t border-[var(--card-border)] min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+      <div id="harmony-bar" class="hidden pt-1.5 border-t border-[var(--card-border)] min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
             <span id="harmony-bar-label" class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Stufen-Akkord:</span>
-            <div id="chord-strip" class="flex flex-wrap items-center gap-1 py-0.5 min-w-0 flex-1"></div>
+            <div id="chord-strip" class="flex flex-wrap items-center gap-1 min-w-0 flex-1"></div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <button id="btn-play-chord" type="button"
-              class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+              class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
               🔊 Akkord
             </button>
             <button id="btn-ghosts" type="button" aria-pressed="true"
-              class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+              class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
               Skala-Kontext: An
             </button>
           </div>
@@ -437,84 +449,73 @@
       </div>
     </section>
 
-    <!-- TOP SECTION: The Fretboard Cycle (Left) + Interactive Quintenzirkel / 12-Ton-Uhr (Right) — Side-by-side from iPad (md:) upward -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+    <!-- UNIFIED INSTRUMENTS COCKPIT: 12-Bund-Kreis + Quintenzirkel side-by-side, with Linear Fretboard directly underneath -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
 
-      <!-- Left / Hero: The Fretboard Cycle Wheel -->
-      <section class="md:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col items-center min-w-0">
-        <div class="w-full flex items-center justify-between gap-2 mb-2">
-          <div>
-            <h2 class="text-sm font-semibold text-[var(--foreground)]">Oben: The Fretboard Cycle (12-Bund-Kreis)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">
-              Innen: tiefes E (6. Saite) → Außen: hohes E (1. Saite). Tippe eine Note zum Anspielen.
-            </p>
-          </div>
+      <!-- Left: The Fretboard Cycle Wheel -->
+      <section class="md:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col items-center justify-between min-w-0">
+        <div class="w-full flex items-center justify-between gap-2 mb-1">
+          <h2 class="text-xs sm:text-sm font-semibold text-[var(--foreground)] truncate">
+            The Fretboard Cycle <span class="font-medium text-[var(--muted-foreground)] hidden sm:inline">· tiefes E innen → hohes E außen</span>
+          </h2>
           <span id="hover-fret-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
             Bund antippen
           </span>
         </div>
 
-        <div class="w-full max-w-[500px] aspect-square relative select-none">
+        <div class="w-full max-w-[400px] aspect-square relative select-none">
           <svg id="fretboard-circle-svg" viewBox="0 0 540 540" class="w-full h-full block" role="img" aria-label="The Fretboard Cycle mit CAGED-Formen, Moden, Triads und Jazz-Vierklängen"></svg>
         </div>
 
         <!-- CAGED Filter Bar + Dynamic Legend -->
-        <div class="w-full flex flex-wrap items-center justify-between gap-2 pt-3 mt-2 border-t border-[var(--card-border)] text-xs">
-          <div class="flex flex-wrap items-center gap-1.5" id="caged-filter-bar">
-            <span class="text-[var(--muted-foreground)] mr-0.5">CAGED-Fokus:</span>
+        <div class="w-full flex flex-wrap items-center justify-between gap-1.5 pt-2 mt-1 border-t border-[var(--card-border)] text-xs">
+          <div class="flex flex-wrap items-center gap-1" id="caged-filter-bar">
+            <span class="text-[var(--muted-foreground)] mr-0.5">CAGED:</span>
           </div>
-          <div id="dot-legend" class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]"></div>
+          <div id="dot-legend" class="flex flex-wrap items-center gap-2.5 text-[var(--muted-foreground)]"></div>
         </div>
       </section>
 
-      <!-- Right Column: Quintenzirkel (Circle of Fifths) + Active Tones Readout -->
-      <section class="md:col-span-5 space-y-4 min-w-0">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col items-center">
-          <div class="w-full flex items-start justify-between gap-2 mb-1">
-            <div class="min-w-0">
-              <h2 id="right-wheel-title" class="text-sm font-semibold text-[var(--foreground)]">Quintenzirkel (Diatonischer Bogen)</h2>
-              <p id="right-wheel-sub" class="text-xs text-[var(--muted-foreground)]">
-                Außen Dur (IV–I–V), innen Moll (ii–vi–iii). Tippe eine Tonart zum Drehen.
-              </p>
-            </div>
-            <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs shrink-0">
-              <button id="rw-cof" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Quinten</button>
-              <button id="rw-chroma" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">12-Ton</button>
-            </div>
+      <!-- Right: Quintenzirkel / 12-Ton-Uhr + Active Tones -->
+      <section class="md:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 flex flex-col items-center justify-between min-w-0">
+        <div class="w-full flex items-center justify-between gap-2 mb-1">
+          <div class="min-w-0">
+            <h2 id="right-wheel-title" class="text-xs sm:text-sm font-semibold text-[var(--foreground)] truncate">Quintenzirkel (Diatonischer Bogen)</h2>
+            <p id="right-wheel-sub" class="text-xs text-[var(--muted-foreground)] truncate">
+              Außen Dur (IV–I–V), innen Moll (ii–vi–iii).
+            </p>
           </div>
-
-          <!-- Quintenzirkel SVG -->
-          <div id="cof-wrap" class="w-full max-w-[360px] aspect-square relative select-none">
-            <svg id="cof-svg" viewBox="0 0 380 380" class="w-full h-full block" role="img" aria-label="Interaktiver Quintenzirkel mit Dur-, Moll-Tonarten und Stufen"></svg>
-          </div>
-
-          <!-- Chromatic 12-Tone Circle SVG (toggleable) -->
-          <div id="chroma-wrap" class="hidden w-full max-w-[290px] aspect-square relative select-none">
-            <svg id="scale-circle-svg" viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Chromatischer Tonleiter- und Akkord-Kreis"></svg>
-          </div>
-
-          <div class="w-full pt-2 mt-1 border-t border-[var(--card-border)] space-y-1.5">
-            <div class="flex items-center justify-between text-xs gap-2">
-              <span class="text-[var(--muted-foreground)]"><strong id="active-scale-title" class="text-[var(--foreground)]">C-Dur</strong></span>
-              <span id="interval-formula" class="font-mono text-[var(--muted-foreground)]">G–G–H–G–G–G–H</span>
-            </div>
-            <div id="scale-pills" class="flex flex-wrap gap-1.5"></div>
+          <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs shrink-0">
+            <button id="rw-cof" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">Quinten</button>
+            <button id="rw-chroma" type="button" class="px-2 py-0.5 rounded font-medium cursor-pointer transition">12-Ton</button>
           </div>
         </div>
 
-        <!-- Context-Aware Theory Note Card -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-1.5 text-xs leading-relaxed">
-          <h3 id="guide-title" class="text-sm font-semibold text-[var(--foreground)]">Verbindung: Quintenzirkel ↔ Griffbrett</h3>
-          <div id="guide-body" class="space-y-1.5 text-[var(--muted-foreground)]"></div>
+        <!-- Quintenzirkel SVG -->
+        <div id="cof-wrap" class="w-full max-w-[310px] aspect-square relative select-none">
+          <svg id="cof-svg" viewBox="0 0 380 380" class="w-full h-full block" role="img" aria-label="Interaktiver Quintenzirkel mit Dur-, Moll-Tonarten und Stufen"></svg>
+        </div>
+
+        <!-- Chromatic 12-Tone Circle SVG (toggleable) -->
+        <div id="chroma-wrap" class="hidden w-full max-w-[260px] aspect-square relative select-none">
+          <svg id="scale-circle-svg" viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Chromatischer Tonleiter- und Akkord-Kreis"></svg>
+        </div>
+
+        <div class="w-full pt-2 mt-1 border-t border-[var(--card-border)] space-y-1.5">
+          <div class="flex items-center justify-between text-xs gap-2">
+            <span class="text-[var(--muted-foreground)]"><strong id="active-scale-title" class="text-[var(--foreground)]">C-Dur</strong></span>
+            <span id="interval-formula" class="font-mono text-[var(--muted-foreground)]">G–G–H–G–G–G–H</span>
+          </div>
+          <div id="scale-pills" class="flex flex-wrap gap-1"></div>
         </div>
       </section>
     </div>
 
-    <!-- BOTTOM SECTION: THE CAGED BLUEPRINT (Linear Fretboard open - 13) -->
-    <section class="rounded-2xl p-3.5 sm:p-5 border" style="background: #101114; border-color: rgba(229, 194, 103, 0.35);">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+    <!-- LINEAR FRETBOARD RIGHT BELOW THE CIRCLES: THE CAGED BLUEPRINT (open - 13) -->
+    <section class="rounded-xl p-2.5 sm:p-3 border" style="background: #101114; border-color: rgba(229, 194, 103, 0.35);">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 id="blueprint-title" class="text-lg sm:text-2xl font-extrabold tracking-wider uppercase" style="color: #E5C267;">
+          <h2 id="blueprint-title" class="text-sm sm:text-lg font-extrabold tracking-wider uppercase" style="color: #E5C267;">
             THE CAGED BLUEPRINT
           </h2>
           <span id="octave-hint" class="text-xs font-mono" style="color: #9CA3AF;">
@@ -523,17 +524,23 @@
         </div>
         <div class="flex items-center gap-2">
           <span class="sm:hidden text-xs" style="color: #9CA3AF;">← Wischen →</span>
-          <span id="blueprint-key-label" class="text-sm sm:text-base font-semibold" style="color: #F3F4F6;">
+          <span id="blueprint-key-label" class="text-xs sm:text-sm font-semibold" style="color: #F3F4F6;">
             Key of C
           </span>
         </div>
       </div>
 
-      <div class="w-full overflow-x-auto touch-scroll-x pb-1">
+      <div class="w-full overflow-x-auto touch-scroll-x">
         <div class="min-w-[540px] sm:min-w-0">
           <svg id="linear-fretboard-svg" viewBox="0 0 860 278" class="w-full h-auto block select-none" role="img" aria-label="The CAGED Blueprint – lineares Gitarren-Griffbrett von open bis Bund 13"></svg>
         </div>
       </div>
+    </section>
+
+    <!-- Context-Aware Theory Note Card (Compact Reference Below the Fretboards) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 sm:p-3 space-y-1 text-xs leading-relaxed">
+      <h3 id="guide-title" class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">Verbindung: Quintenzirkel ↔ Griffbrett</h3>
+      <div id="guide-body" class="space-y-1 text-[var(--muted-foreground)]"></div>
     </section>
   </div>
 
@@ -3066,13 +3073,32 @@
         btn.addEventListener('click', () => toggleCadence(cad.id));
         cadenceStrip.appendChild(btn);
       });
+      const toggleCadBtn = document.getElementById('btn-toggle-cadences');
+      let cadOpen = false;
+      function setCadenceDrawerOpen(open) {
+        cadOpen = open;
+        cadenceStrip.classList.toggle('hidden', !cadOpen);
+        if (toggleCadBtn) {
+          toggleCadBtn.setAttribute('aria-expanded', String(cadOpen));
+          toggleCadBtn.textContent = cadOpen ? 'Einklappen ▴' : 'Kadenzen ▾';
+        }
+      }
+
       ['all', 'blues', 'rock', 'pop', 'jazz'].forEach((g) => {
         document.getElementById(`cadg-${g}`).addEventListener('click', () => {
+          if (cadOpen && state.cadenceGenre === g) {
+            setCadenceDrawerOpen(false);
+            return;
+          }
           state.cadenceGenre = g;
+          setCadenceDrawerOpen(true);
           updateCadenceStripUI();
           applyVisualState();
         });
       });
+      if (toggleCadBtn) {
+        toggleCadBtn.addEventListener('click', () => setCadenceDrawerOpen(!cadOpen));
+      }
       updateCadenceStripUI();
 
       const cagedBar = document.getElementById('caged-filter-bar');
@@ -3111,18 +3137,6 @@
         themeBtn.textContent = isDark ? '🌙 Dark' : '☀️ Hell';
         if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#f5f6f8' : '#0b0c10');
       });
-
-      // Mobile Cadences Collapse Toggle (iPhone)
-      const toggleCadBtn = document.getElementById('btn-toggle-cadences');
-      if (toggleCadBtn) {
-        let cadOpen = true;
-        toggleCadBtn.addEventListener('click', () => {
-          cadOpen = !cadOpen;
-          cadenceStrip.classList.toggle('max-sm:hidden', !cadOpen);
-          toggleCadBtn.setAttribute('aria-expanded', String(cadOpen));
-          toggleCadBtn.textContent = cadOpen ? 'Einklappen ▴' : 'Kadenzen ▾';
-        });
-      }
 
       const handleGlobalStop = () => {
         stopAllTimers();
